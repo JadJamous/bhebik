@@ -116,7 +116,6 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
   <button id="openBtn">افتحي المفاجأة ❤️</button>
 </div>
 <button class="music-btn" id="musicBtn" aria-label="الموسيقى" title="الموسيقى">♪</button>
-<div id="yt"></div>
 <div class="lb" id="lb"><button class="x" id="lbX">✕</button><button class="pv" id="lbP">›</button><button class="nx" id="lbN">‹</button><img id="lbImg" alt=""></div>
 <div class="float-heart" style="left:8%;animation-duration:13s;animation-delay:0s">♥</div>
 <div class="float-heart" style="left:27%;animation-duration:16s;animation-delay:4s;font-size:22px">♡</div>
@@ -216,28 +215,20 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
 </main>
 <script>
 (function(){
-  var VID='0hs8mLODmsc', player=null, ready=false, wantPlay=false, playing=false;
+  var audio=new Audio('music.mp3');audio.loop=true;audio.preload='auto';audio.volume=.8;
+  var playing=false;
   var btn=document.getElementById('musicBtn');
   function setBtn(){btn.textContent=playing?'♪':'🔇';btn.classList.toggle('off',!playing)}
   setBtn();
-  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player('yt',{width:'200',height:'200',videoId:VID,
-      playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1},
-      events:{onReady:function(){ready=true;player.setVolume(70);if(wantPlay)player.playVideo()},
-        onStateChange:function(e){
-          if(e.data===YT.PlayerState.ENDED){player.seekTo(0);player.playVideo()}
-          playing=(e.data===YT.PlayerState.PLAYING||e.data===YT.PlayerState.BUFFERING);setBtn()}}});
-  };
-  function play(){wantPlay=true;if(ready)player.playVideo();playing=true;setBtn()}
-  function pause(){wantPlay=false;if(ready)player.pauseVideo();playing=false;setBtn()}
+  function play(){var p=audio.play();playing=true;setBtn();if(p&&p.catch)p.catch(function(){playing=false;setBtn()})}
+  function pause(){audio.pause();playing=false;setBtn()}
+  btn.addEventListener('click',function(){playing?pause():play()});
   var PASSWORD=''; // ضعي/ضع كلمة السر هنا (مثلاً تاريخ ميلادها). اتركها فارغة لإلغاء كلمة السر.
   var pw=document.getElementById('pw');
   if(PASSWORD){pw.style.display='block'}
   document.getElementById('openBtn').addEventListener('click',function(){
     if(PASSWORD&&pw.value.trim()!==PASSWORD){pw.classList.remove('err');void pw.offsetWidth;pw.classList.add('err');return}
     play();document.getElementById('intro').classList.add('hide');window.scrollTo(0,0)});
-  btn.addEventListener('click',function(){playing?pause():play()});
 
   // hearts along the arc
   var path=document.getElementById('arcPath'),g=document.getElementById('hearts'),len=path.getTotalLength(),N=11,NS='http://www.w3.org/2000/svg';
