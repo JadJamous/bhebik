@@ -108,6 +108,36 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
 .pw{display:none;margin:0 0 16px;font-family:'Cairo',sans-serif;font-size:1.05rem;text-align:center;color:#401d2d;background:#fff8f5;border:1px solid var(--gold);border-radius:30px;padding:12px 20px;width:min(260px,80vw);outline:none}
 .pw.err{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---- timeline ---- */
+.tl{position:relative;padding-right:44px}
+.tl:before{content:"";position:absolute;right:15px;top:8px;bottom:8px;width:2px;background:linear-gradient(#f48bb0,#e9c69b66)}
+.tl-item{position:relative;margin-bottom:24px;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.tl-item.show{opacity:1;transform:none}
+.tl-item:before{content:"♥";position:absolute;right:-37px;top:12px;width:26px;height:26px;border-radius:50%;background:#2a1020;border:2px solid #f48bb0;color:#ff6f9f;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #f15b9188}
+.tl-card{background:linear-gradient(160deg,#2a1020 0%,#180b13 100%);border:1px solid #e9c69b55;border-radius:18px;padding:16px 20px;box-shadow:0 12px 34px #0007}
+.tl-date{color:var(--gold);font-size:.85rem;letter-spacing:1px;direction:ltr;text-align:right;margin-bottom:4px}
+.tl-title{font-family:'Amiri',serif;font-weight:700;color:#ffe4eb;font-size:1.5rem;margin:0 0 4px}
+.tl-text{color:#f1cbd8;font-size:1rem;line-height:1.9;margin:0}
+.tl-item.soon .tl-card{border-color:#f48bb0;box-shadow:0 0 36px #f15b9166;animation:soonGlow 2.4s infinite}
+.tl-item.soon:before{content:"✈";background:#f48bb0;color:#2a1020;animation:pulse 1.7s infinite}
+@keyframes soonGlow{50%{box-shadow:0 0 56px #f15b91aa}}
+/* ---- open when envelopes ---- */
+.env-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.env{font-family:'Cairo',sans-serif;cursor:pointer;color:#401d2d;background:linear-gradient(145deg,#fff8f5 0%,#f5dfe4 100%);border:1px solid #e9c69b;border-radius:18px;padding:18px 10px 16px;text-align:center;box-shadow:0 12px 34px #0007;transition:transform .2s}
+.env:active{transform:scale(.96)}
+.env .e-i{font-size:2.1rem;display:block;margin-bottom:4px}
+.env .e-s{display:block;font-size:.8rem;color:#a2546f}
+.env .e-t{display:block;font-weight:700;font-size:1.05rem;line-height:1.5}
+.env.read{opacity:.7}
+.env.read .e-i:after{content:" ✓";font-size:1rem;color:#b0385f}
+.letter-modal{position:fixed;inset:0;z-index:160;background:#05020aee;display:none;align-items:center;justify-content:center;padding:20px}
+.letter-modal.show{display:flex}
+.letter-modal .paper{position:relative;max-width:520px;width:100%;max-height:86vh;overflow:auto;background:linear-gradient(145deg,#fff8f5 0%,#f5dfe4 100%);color:#401d2d;border:1px solid #e9c69b;border-radius:22px;padding:34px 26px 28px;text-align:center;box-shadow:0 0 70px #e56b9b55;animation:fadeUp .5s both}
+.letter-modal .p-title{font-family:'Amiri',serif;font-weight:700;color:#b0385f;font-size:1.7rem;margin:0 0 12px}
+.letter-modal .p-text{font-family:'Amiri',serif;font-size:1.3rem;line-height:2.05;margin:0}
+.letter-modal .p-x{position:absolute;top:10px;left:12px;background:none;border:0;font-size:1.4rem;color:#b0385f;cursor:pointer}
+@media(max-width:380px){.env-grid{gap:10px}.env .e-t{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -119,6 +149,7 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
   <button id="openBtn">افتحي المفاجأة ❤️</button>
 </div>
 <button class="music-btn" id="musicBtn" aria-label="الموسيقى" title="الموسيقى">♪</button>
+<div class="letter-modal" id="letterModal"><div class="paper"><button class="p-x" id="pX" aria-label="إغلاق">✕</button><h3 class="p-title" id="pTitle"></h3><p class="p-text" id="pText"></p></div></div>
 <div class="lb" id="lb"><button class="x" id="lbX">✕</button><button class="pv" id="lbP">›</button><button class="nx" id="lbN">‹</button><img id="lbImg" alt=""></div>
 <div class="float-heart" style="left:8%;animation-duration:13s;animation-delay:0s">♥</div>
 <div class="float-heart" style="left:27%;animation-duration:16s;animation-delay:4s;font-size:22px">♡</div>
@@ -162,6 +193,18 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
   </section>
 
   <section>
+    <h2 class="section-title">حكايتنا من البداية</h2>
+    <div class="tl" id="tl">
+      <div class="tl-item"><div class="tl-card"><div class="tl-date">12 / 09 / 2026</div><h3 class="tl-title">أول لقاء</h3><p class="tl-text">التقينا لأول مرة أونلاين على تيك توك 📱… ما كنت أعرف إنو هيدا اليوم رح يغيّر حياتي.</p></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-date">12 / 09 / 2026</div><h3 class="tl-title">حب من أول نظرة</h3><p class="tl-text">من أول ما شفتكِ حسّيت إنو قلبي لقى بيته. حب من أول نظرة، وبنفس اللحظة عرفت إنو إنتِ إلي. 💘</p></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-date">12 / 09 / 2026</div><h3 class="tl-title">أول «بحبك»</h3><p class="tl-text">وبنفس اليوم نطق قلبي أول «بحبك»… ومن يومها وأنا ما بطّلت قولها بكل لحظة. ❤️</p></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-date">12 / 09 / 2026</div><h3 class="tl-title">أول مرة سمعت صوتكِ</h3><p class="tl-text">من أول ليلة، عبر الرسائل الصوتية 🎙️… سمعت صوتكِ وصار أحلى لحن بحياتي.</p></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-date">01 / 10 / 2026</div><h3 class="tl-title">أول مكالمة</h3><p class="tl-text">أول مكالمة بيننا على تطبيق imo 📞… وصرت أسمع صوتكِ مباشرة، وأحس إنو المسافات بتنقص.</p></div></div>
+      <div class="tl-item soon"><div class="tl-card"><div class="tl-date">VERY SOON</div><h3 class="tl-title">رح نتلاقى قريبًا! ✨</h3><p class="tl-text">الخطوة الجاية: لقاؤنا الأول وجهًا لوجه، وأحضنكِ أخيرًا. قريبًا جدًا يا حبيبتي… 🤍</p></div></div>
+    </div>
+  </section>
+
+  <section>
     <h2 class="section-title">من الميناء – طرابلس إلى سوسة</h2>
     <div class="map-card" id="mapCard">
       <svg viewBox="0 0 809 380" role="img" aria-label="خريطة من الميناء – طرابلس لبنان إلى سوسة تونس">
@@ -189,6 +232,18 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
       <p class="rtext" id="rText"></p>
     </div>
     <button class="reason-btn" id="reasonBtn">سبب جديد 💗</button>
+  </section>
+
+  <section>
+    <h2 class="section-title">افتحي لما…</h2>
+    <div class="env-grid" id="envGrid">
+      <button class="env" data-i="0"><span class="e-i">💌</span><span class="e-s">افتحي لما</span><span class="e-t">تشتاقيلي</span></button>
+      <button class="env" data-i="1"><span class="e-i">🥺</span><span class="e-s">افتحي لما</span><span class="e-t">تكوني حزينة</span></button>
+      <button class="env" data-i="2"><span class="e-i">🌙</span><span class="e-s">افتحي لما</span><span class="e-t">ما تقدري تنامي</span></button>
+      <button class="env" data-i="3"><span class="e-i">💔</span><span class="e-s">افتحي لما</span><span class="e-t">تزعلي مني</span></button>
+      <button class="env" data-i="4"><span class="e-i">😹</span><span class="e-s">افتحي لما</span><span class="e-t">بدّك تضحكي</span></button>
+      <button class="env" data-i="5"><span class="e-i">🤍</span><span class="e-s">افتحي لما</span><span class="e-t">تشكّي بحبي</span></button>
+    </div>
   </section>
 
   <section>
@@ -386,6 +441,37 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},o)});
   document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},o);
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>-1)e.preventDefault()});
+})();
+</script>
+<script>
+(function(){
+  /* timeline reveal */
+  var items=[].slice.call(document.querySelectorAll('.tl-item'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.2});
+    items.forEach(function(i){io.observe(i)});
+  }else items.forEach(function(i){i.classList.add('show')});
+  /* open-when letters */
+  var L=[
+   ['افتحي لما تشتاقيلي 💌','اشتقتيلي؟ وأنا كل لحظة بشتاقلك أكتر. غمّضي عيونك وتخيّليني حدّك، حاضنِك وبقلّك: قريبًا هالمسافة بتصير ذكرى. إنتِ بقلبي بكل لحظة، وكل يوم بيمرّ بقرّبني عليكِ خطوة.'],
+   ['افتحي لما تكوني حزينة 🥺','مين زعّل قلبي؟ خدي نَفَس عميق… كل شي رح يمرّ، وأنا معكِ. إنتِ أقوى مما بتتخيلي. وإذا بدّك تبكي، ابكي، وأنا بضلّ حدّك لحتى ترجعي تضحكي. بحبك يا زينوبتي.'],
+   ['افتحي لما ما تقدري تنامي 🌙','حبيبتي، حطّي الموبايل حدّك وغمّضي عيونك… تخيّليني بقلّك تصبحي على خير. نامي بأمان، أنا بحلم فيكِ وإنتِ بتحلمي فيي، وبنتلاقى بالحلم لحتى نتلاقى بالحقيقة. 🌙'],
+   ['افتحي لما تزعلي مني 💔','إذا زعّلتك سامحيني… أنا بحبك أكتر من كل سوء فهم. ما في خلاف بيكبر على حبنا، وبدّي نحلّ كل شي بالحب والكلمة الحلوة. إنتِ دايمًا الأهم عندي.'],
+   ['افتحي لما بدّك تضحكي 😹','ضحكي يا زينب! فكّري بأحلى موقف مضحك صار بينا… وإذا ما ضحكتي، رح يجي قطّوسك الدلوع يعملّك أحلى مسرحية 😹 قلبي ما بيحمل تشوفيكِ إلا مبسوطة.'],
+   ['افتحي لما تشكّي بحبي 🤍','ما في شك يا عمري: 12 أيلول 2026 كان أحلى يوم بحياتي. المسافات ما بتغيّر شي، وحبي إلك أكبر من الخوف وأقوى من البعد. وعدي إلك: رح أتحدّى القدر كرمالك.']
+  ];
+  var modal=document.getElementById('letterModal'),grid=document.getElementById('envGrid');
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.env');if(!b)return;
+    var l=L[+b.dataset.i];
+    document.getElementById('pTitle').textContent=l[0];
+    document.getElementById('pText').textContent=l[1];
+    modal.classList.add('show');b.classList.add('read');
+  });
+  function close(){modal.classList.remove('show')}
+  document.getElementById('pX').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
 </body>
