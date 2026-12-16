@@ -268,10 +268,11 @@ footer{text-align:center;color:#a9788a;font-size:.8rem;margin-top:55px}
    ['قطّوسي','لما بتقولي لي «قطّوسي» بيذوب قلبي… كلمة صغيرة، بس بتحملني كل الحنان بالدنيا.'],
    ['«ابني»','بتعامليني متل ولدكِ، وبتقولي لي «ابني»، وبهالحنان بتحسّسيني إني بأمان ومحبوب.'],
    ['أحلامكِ','أحب أحلامكِ وطموحكِ، وأتمنى أكون بجانبكِ كل خطوة لحتى تحققيها كلها.'],
-   ['بيتي معكِ','معكِ بحس إني بالبيت؛ بالأمان والدفء والراحة، حتى لو كان بيننا ألف كيلومتر.']
+   ['بيتي معكِ','معكِ بحس إني بالبيت؛ بالأمان والدفء والراحة، حتى لو كان بيننا ألف كيلومتر.'],
+   ['لأنو إنتِ!','لأنو إنتِ يا زينب… وبس. ما في سبب أكبر ولا أحلى من هيدا.']
   ];
   var order=[],idx=0,card=document.getElementById('reasonCard');
-  function shuffle(){order=R.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+  function shuffle(){order=R.map(function(_,i){return i});var last=order.pop();for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}order.push(last)}
   shuffle();
   document.getElementById('reasonBtn').addEventListener('click',function(){
     if(idx>=order.length){shuffle();idx=0}
